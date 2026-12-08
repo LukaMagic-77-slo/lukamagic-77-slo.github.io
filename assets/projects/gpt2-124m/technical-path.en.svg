@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">GPT-2 training, evaluation and inference</title>
+  <desc id="desc">FineWeb-Edu shards train a causal Transformer, which is evaluated with validation loss and HellaSwag and generates text with top-k sampling.</desc>
+  <defs>
+    <pattern id="dot" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M13 13h2v2h-2z" fill="#C3D7F2"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5z" fill="#10223F"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#E3EEFB"/>
+  <rect width="960" height="540" fill="url(#dot)"/>
+  <g fill="#10223F" font-family="Inter, Arial, sans-serif">
+    <text x="58" y="78" font-size="34" font-weight="700">GPT-2 training, evaluation and inference</text>
+    <path d="M58 101H902" stroke="#C3D7F2" stroke-width="2"/>
+    <g fill="none" stroke="#10223F" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M260 267H322"/>
+      <path d="M587 267H613V181H647"/>
+      <path d="M587 275H613V354H647"/>
+    </g>
+    <g transform="translate(58 215)">
+      <path d="M8 0H194V8H202V96H194V104H8V96H0V8H8z" fill="#FBC94B" stroke="#10223F" stroke-width="3"/>
+      <text x="101" y="43" font-size="23" font-weight="700" text-anchor="middle">Data shards</text>
+      <text x="101" y="73" font-size="16" text-anchor="middle">FineWeb-Edu</text>
+    </g>
+    <g transform="translate(324 215)">
+      <path d="M8 0H255V8H263V96H255V104H8V96H0V8H8z" fill="#5B9BEA" stroke="#10223F" stroke-width="3"/>
+      <text x="131.5" y="43" font-size="23" font-weight="700" text-anchor="middle">Causal Transformer</text>
+      <text x="131.5" y="73" font-size="16" text-anchor="middle">GPT-2 124M with tied weights</text>
+    </g>
+    <g transform="translate(649 129)">
+      <path d="M8 0H245V8H253V96H245V104H8V96H0V8H8z" fill="#F7F7EE" stroke="#10223F" stroke-width="3"/>
+      <text x="126.5" y="43" font-size="23" font-weight="700" text-anchor="middle">Evaluate the model</text>
+      <text x="126.5" y="73" font-size="16" text-anchor="middle">Validation loss and HellaSwag</text>
+    </g>
+    <g transform="translate(649 302)">
+      <path d="M8 0H245V8H253V96H245V104H8V96H0V8H8z" fill="#FF8A3D" stroke="#10223F" stroke-width="3"/>
+      <text x="126.5" y="43" font-size="23" font-weight="700" text-anchor="middle">Generate text</text>
+      <text x="126.5" y="73" font-size="16" text-anchor="middle">Top-k sampling</text>
+    </g>
+    <path d="M58 448H902" stroke="#C3D7F2" stroke-width="2"/>
+    <rect x="58" y="471" width="13" height="13" fill="#FF8A3D"/>
+    <text x="84" y="484" font-size="18">Training uses BF16, gradient accumulation and fused AdamW.</text>
+  </g>
+</svg>

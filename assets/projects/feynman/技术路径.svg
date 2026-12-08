@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">费曼学习平台的两条路径</title>
+  <desc id="desc">问题进入资料问答，章节内的解释进入讲解练习。平台分别检查检索和回答。</desc>
+  <defs>
+    <pattern id="dot" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M13 13h2v2h-2z" fill="#C3D7F2"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5z" fill="#10223F"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#E3EEFB"/>
+  <rect width="960" height="540" fill="url(#dot)"/>
+  <g fill="#10223F" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="58" y="78" font-size="34" font-weight="700">费曼学习平台的两条路径</text>
+    <path d="M58 101H902" stroke="#C3D7F2" stroke-width="2"/>
+    <g fill="none" stroke="#10223F" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M254 264H290V180H323"/>
+      <path d="M254 276H290V354H323"/>
+      <path d="M586 180H644"/>
+      <path d="M586 354H644"/>
+    </g>
+    <g transform="translate(58 215)">
+      <path d="M8 0H188V8H196V96H188V104H8V96H0V8H8z" fill="#FBC94B" stroke="#10223F" stroke-width="3"/>
+      <text x="98" y="43" font-size="23" font-weight="700" text-anchor="middle">学习者输入</text>
+      <text x="98" y="73" font-size="16" text-anchor="middle">问题或一段解释</text>
+    </g>
+    <g transform="translate(325 128)">
+      <path d="M8 0H253V8H261V96H253V104H8V96H0V8H8z" fill="#F7F7EE" stroke="#10223F" stroke-width="3"/>
+      <text x="130.5" y="43" font-size="23" font-weight="700" text-anchor="middle">检索课程资料</text>
+      <text x="130.5" y="73" font-size="16" text-anchor="middle">pgvector 向量检索</text>
+    </g>
+    <g transform="translate(325 302)">
+      <path d="M8 0H253V8H261V96H253V104H8V96H0V8H8z" fill="#F7F7EE" stroke="#10223F" stroke-width="3"/>
+      <text x="130.5" y="43" font-size="23" font-weight="700" text-anchor="middle">按章节选题</text>
+      <text x="130.5" y="73" font-size="16" text-anchor="middle">章节限定提问范围</text>
+    </g>
+    <g transform="translate(646 128)">
+      <path d="M8 0H248V8H256V96H248V104H8V96H0V8H8z" fill="#5B9BEA" stroke="#10223F" stroke-width="3"/>
+      <text x="128" y="43" font-size="23" font-weight="700" text-anchor="middle">资料问答</text>
+      <text x="128" y="73" font-size="16" text-anchor="middle">RAG 组织答案</text>
+    </g>
+    <g transform="translate(646 302)">
+      <path d="M8 0H248V8H256V96H248V104H8V96H0V8H8z" fill="#FF8A3D" stroke="#10223F" stroke-width="3"/>
+      <text x="128" y="43" font-size="23" font-weight="700" text-anchor="middle">讲解练习</text>
+      <text x="128" y="73" font-size="16" text-anchor="middle">AI 学生追问与反馈</text>
+    </g>
+    <path d="M58 448H902" stroke="#C3D7F2" stroke-width="2"/>
+    <rect x="58" y="471" width="13" height="13" fill="#FF8A3D"/>
+    <text x="84" y="484" font-size="18">分别检查检索和回答，记录耗时与估算成本。</text>
+  </g>
+</svg>
