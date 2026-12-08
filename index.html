@@ -211,17 +211,19 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "Physical robotics"
     ],
     "summary": [
-      "实体机器人开发项目。用头颈、手臂的动作和语音回应表达不同的交流意图。",
-      "A physical robot that uses motion and voice to express what it is doing."
+      "桌面 AI 工作伙伴原型，用头颈、手臂动作和语音回应表达不同的交流意图。",
+      "A desktop AI companion prototype that responds through head and arm movements and voice."
     ],
     "story": [
       [
-        "我想让观察和问候有各自容易辨认的动作。以发现陌生物件为例，瓦力先停下来，再转头、探颈。停顿给人留出读懂动作的时间，头颈的先后顺序让它看起来在观察。招手则保留抬臂和往复摆动，用节奏和力度区分不同情境。",
-        "我借助 AI 将这些自然语言描述拆成关节关键帧，开发网页预览来调整动作顺序和关节配合。装机时，我也参与了 3D 打印件装配、舵机与供电联调，以及 ESP32 的 AI 语音接入。最终完成了可动、可对话的实体样机。"
+        "我负责动作交互和软件端设计，借助 AI 将自然语言描述转成关节关键帧，再用自己开发的网页预览调整停顿、转头与探颈的节奏。",
+        "为了让不同动作更好辨认，我提出按意图组织动作族。比如招手保留抬臂和摆动，用回应时机、节奏和力度区分不同情境。",
+        "我主导制定软硬件的交互协议与接口，完成 ESP32 的 AI 语音接入，也参与了 3D 打印件装配、舵机与供电联调，做出了可动、可对话的实体样机。"
       ],
       [
-        "I wanted the motion to make attention and greetings easy to tell apart. When the robot notices an object, it pauses before turning and leaning in. A wave has a recognisable lift and repeated swing. Timing and force change how it reads.",
-        "I used AI to break spoken action descriptions into joint keyframes and built a browser preview to tune their sequence. I also worked on printed-part assembly, servo and power integration, and ESP32 voice. The assembled robot moves and responds in conversation."
+        "I designed the motion interactions and software. I used AI to turn plain-language descriptions into joint keyframes, then built a browser preview to tune pauses, head turns and the timing of the robot leaning in.",
+        "To make actions easier to tell apart, I grouped them by intent. A wave keeps its recognisable arm lift and swing, while its timing, rhythm and force vary with the situation.",
+        "I led the work on the software–hardware protocol and interfaces, integrated AI voice on the ESP32, and helped assemble the 3D-printed parts and bring up the servos and power supply. The finished prototype can move and hold a conversation."
       ]
     ],
     "images": [
@@ -259,19 +261,21 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "HCI research"
     ],
     "summary": [
-      "面向治疗师的普通话康复备材工具，支持生成、编辑和试听跟唱与接话练习。UIST 在投。",
-      "A workspace that helps therapists create and edit Mandarin rehabilitation exercises. Under review at UIST."
+      "为治疗师开发的普通话康复备材工具，用来生成、改谱和试听跟唱与接话练习。UIST 在投。",
+      "A tool for therapists to generate, edit and listen to Mandarin sing-along and response exercises. Under review at UIST."
     ],
     "story": [
       [
-        "我参与了康复场景的实地调研。治疗师为失语症患者准备练习时，需要保留普通话原句，同时按训练目标调整节奏和音域。已经生成的旋律也得方便修改，才适合反复备材。",
-        "我负责 v0.2 开发，把乐谱做成整个备材过程都能使用的编辑对象。系统根据固定短句和生成约束给出候选旋律，治疗师可改音高与时值，改完直接重新合成并试听。旋律设计同时考虑训练用音的简洁性和普通话声调。",
-        "我们用 24 组配对音频与通用生成工具 Suno 对照，MelAid 的双音覆盖率平均高 10.8 个百分点。"
+        "我参与康复实地调研，梳理治疗师的备材流程。跟唱和接话练习需要保留原句，节奏和音域也要符合训练目标。",
+        "我负责 MelAid 的系统开发，把生成、改谱和试听放在同一套工具里，加入音高可视化。系统在安排音高时，也考虑普通话声调和英语、西班牙语的重音。",
+        "我参与系统对比实验、数据整理和论文撰写。以通用生成工具 Suno 为对照，比较 24 组配对音频，MelAid 的双音覆盖率平均高 10.8 个百分点。",
+        "我也参与了失语症叙事辅助研究，阅读并整理相关 CHI 论文，探索如何用 AI 生成的语料与图像辅助治疗师和患者沟通。"
       ],
       [
-        "I joined field research on how therapists prepare sing-along and response exercises. They need to keep the Mandarin phrase intact while tailoring tempo and vocal range to the training goal.",
-        "I developed v0.2 around an editable score. Therapists can make constrained melody candidates, adjust pitch and duration, then listen to a new rendering. The system considers both simplified melodies for the exercises and Mandarin tones.",
-        "Across 24 paired audio samples, MelAid averaged 10.8 percentage points higher in two-tone coverage than Suno."
+        "I joined field research to understand how therapists prepare exercises. Sing-along and response exercises need to keep the original phrases and match the tempo and vocal range to the therapy goals.",
+        "I developed MelAid, bringing generation, score editing and playback into one workspace and adding a pitch visualisation. The system also accounts for Mandarin tones and for stress in English and Spanish when setting pitch.",
+        "I worked on the comparative experiment, organised the data and contributed to the paper. Across 24 paired audio samples, MelAid averaged 10.8 percentage points higher in two-note coverage than Suno.",
+        "In a related study on storytelling support for people with aphasia, I reviewed CHI papers and explored how AI-generated text and images could help therapists and patients communicate."
       ]
     ],
     "images": [
@@ -305,17 +309,19 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "Learning agent"
     ],
     "summary": [
-      "以概率论为练习范围的学习 Agent。学习者可以查课程资料，也可以提交自己的讲解，看看 AI 学生会在哪里追问。",
-      "A probability learning tool that lets students look up course material and practise explaining it to an AI learner."
+      "面向缺少同伴陪练的概率论学习者，把「讲给别人听」做成可以独立完成的练习。",
+      "A probability learning tool for students practising on their own, built around explaining a concept to someone else."
     ],
     "story": [
       [
-        "这个项目起于 SQTP 的费曼学习法实践。独自学习时，读懂课本上的解释和自己讲清一遍是两件事。我把同伴提问做成可以独立完成的练习，由 AI 扮演学生，按章节提问并指出解释中的遗漏。",
-        "我独立用 React、FastAPI 和 pgvector 搭建应用，通过 LangChain 编排检索问答与 Agent 工具调用。资料问答用向量检索找相关知识，讲解练习按章节限定问题范围。用 Hit Rate 和 MRR 检验检索，再用模型评分检查回答。评测支持失败续跑，并记录耗时与估算成本。"
+        "这是浙江大学的 SQTP 项目。平台分为资料问答和讲解练习。练习时，AI 扮演学生，按章节提问，再根据学习者的解释指出遗漏。",
+        "我负责核心开发，用 LangChain 编排 RAG 问答和 Agent 工具调用。用 Hit Rate 和 MRR 检查检索效果，用 LLM-as-judge 评估回答，同时记录耗时、估算成本。",
+        "我负责项目预算与经费管理，在论坛和社交媒体招募用户试用，并根据反馈评估体验。我也参与了结题答辩，项目获评良好。"
       ],
       [
-        "Building on an SQTP project on the Feynman technique, I wanted students studying alone to be able to explain a concept and have someone ask where the explanation falls short. The AI plays a student and asks questions within the chapter being studied.",
-        "I built the React, FastAPI and pgvector application, using LangChain for retrieval and agent calls. I measured retrieval with hit rate and MRR, graded answers, tracked latency and estimated costs, and made interrupted evaluations resumable."
+        "This was an SQTP project at Zhejiang University. The platform offers two modes: asking questions about course materials and practising explanations. In practice mode, AI plays the student, asks questions from the current chapter and points out gaps in the explanation.",
+        "I worked on core development, using LangChain to set up RAG question answering and agent tool calls. I checked retrieval with hit rate and MRR, used an LLM to assess answers, logged latency and estimated costs.",
+        "I managed the project budget and recruited users through forums and social media to try the platform and give feedback. I also took part in the final project review, where the project received a “Good” rating."
       ]
     ],
     "images": [
@@ -349,17 +355,17 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "Interview practice"
     ],
     "summary": [
-      "多模态模拟面试助手。求职者在桌面终端听题、按键作答，整场结束后查看回答内容和临场表现。",
-      "A tabletop terminal for mock interviews and a review of the session once the practice ends."
+      "硬件模拟面试官。求职者在桌面终端听题、按键作答，结束后集中回看回答内容和临场表现。",
+      "A tabletop mock interviewer that reads questions aloud, records push-to-talk answers and reviews the session at the end."
     ],
     "story": [
       [
-        "独自备考时，做完一轮口头问答后很难回看自己怎么说、镜头里是什么状态。我们把复盘放在整场练习结束后，让作答尽量接近真实面试的节奏。",
-        "我参与 ESP32-S3 固件与模型服务的联调，用 BLE 把桌面终端连到网页端。两题原型跑通了从出题、按键作答到汇总回答与多帧画面的过程。"
+        "独自练习面试时，很难同时顾到回答内容和镜头里的表现。我们把复盘放在整场练习之后，让用户可以按正常面试的节奏答完。",
+        "我参与 ESP32-S3、网页端和模型服务的联调，通过 BLE 连接桌面终端与网页。两题原型跑通了出题、按键作答和语音转写，最后把回答内容和多帧画面分析合在一份反馈里。"
       ],
       [
-        "Practising alone makes it difficult to hear your answers and see your on-camera performance afterwards. We put the review after the interview so the questions and answers stay uninterrupted.",
-        "I worked on ESP32-S3 firmware and model integration, connecting the terminal to the web app over BLE. A two-question prototype demonstrated question delivery, push-to-answer and a combined review of what was said and how it appeared on camera."
+        "It is hard to keep track of both your answers and how you come across on camera when practising alone. We put the review at the end so candidates can answer at a normal interview pace.",
+        "I helped integrate the ESP32-S3, browser app and model services, connecting the terminal to the browser over BLE. The two-question prototype covered question delivery, push-to-talk answers and transcription, then combined the answers and analysis of multiple video frames in one review."
       ]
     ],
     "images": [
@@ -397,17 +403,17 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "Model engineering"
     ],
     "summary": [
-      "用 PyTorch 复现 GPT-2 124M，覆盖模型结构、训练、评估和文本生成。",
-      "A PyTorch implementation of GPT-2 124M covering training, evaluation and inference."
+      "用 PyTorch 从零复现 GPT-2 124M，完成模型实现、训练优化、评估和文本生成。",
+      "A from-scratch PyTorch implementation of GPT-2 124M, with training, evaluation and text generation."
     ],
     "story": [
       [
-        "我从因果注意力和输入输出权重共享开始实现模型，先加载预训练权重检查参数形状和映射，再接入 FineWeb-Edu 数据分片。训练用 BF16、梯度累积和 Fused AdamW 控制显存开销。",
-        "实现保留验证损失与 HellaSwag 两种评估，并用 Top-k 采样生成文本。验证损失检查语言建模，HellaSwag 用来查看模型在下游任务上的表现。"
+        "我用 PyTorch 复现了 GPT-2 124M 的因果注意力与权重共享机制。训练时结合 BF16、梯度累积和 Fused AdamW，控制显存开销。",
+        "我接入验证损失和 HellaSwag，从语言建模和下游任务两方面评估模型，再用 Top-k 采样生成文本。"
       ],
       [
-        "I implemented causal attention and tied input and output weights, then checked the tensor shapes and parameter mappings by loading pretrained weights. The training pipeline reads FineWeb-Edu shards and uses BF16, gradient accumulation and fused AdamW to manage memory.",
-        "Validation loss and HellaSwag check language modelling and downstream performance. Top-k sampling generates text."
+        "I implemented GPT-2 124M’s causal attention and weight tying in PyTorch. For training, I used BF16, gradient accumulation and fused AdamW to manage memory use.",
+        "I used validation loss and HellaSwag to check language modelling and downstream performance, then generated text with top-k sampling."
       ]
     ],
     "images": [
