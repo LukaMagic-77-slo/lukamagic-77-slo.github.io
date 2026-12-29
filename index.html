@@ -123,9 +123,55 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
 .case-story{font-size:clamp(15px,1.15vw,18px);line-height:1.85}.case-story p+p{margin-top:1em}
 .case-story h2{font-size:1.06em;line-height:1.45;font-weight:750;margin:0 0 .38em;text-wrap:balance}
 .case-story p+h2{margin-top:1.15em}
-.case-story .research-status{font-weight:900}
-@media(min-width:721px) and (min-height:550px){
- .case-intro:has(.research-status) .case-cover{align-self:start;position:sticky;top:clamp(90px,20vh,220px)}
+.mel-case{--gutter:clamp(22px,3.3vw,48px);--rule:1px solid #9bb7d9;line-height:1.76;font-size:clamp(15px,1.13vw,17px);text-wrap:pretty}
+.mel-case h2,.mel-case h3{line-height:1.32;letter-spacing:-.025em;text-wrap:balance}
+.mel-case h2{font-size:clamp(21px,1.73vw,27px)}
+.mel-case h3{font-size:clamp(18px,1.45vw,22px);margin-bottom:10px}
+.mel-case p+p{margin-top:.72em}
+.mel-case .case-title{line-height:1;letter-spacing:-.05em}
+.mel-case .case-tagline{text-wrap:balance;word-break:keep-all;font-size:clamp(18px,1.48vw,23px);font-weight:650;line-height:1.4;margin-bottom:16px}
+.mel-block{display:grid;grid-template-columns:minmax(0, .83fr) minmax(0,1.17fr);grid-template-rows:auto 1fr;column-gap:var(--gutter);row-gap:18px;align-items:start}
+.mel-block:first-child{margin-top:12px}
+.mel-player{grid-column:2;grid-row:1/3;align-self:center;min-width:0}
+.mel-player .mel-video-title{display:flex;align-items:center;gap:10px;font-size:clamp(16px,1.38vw,21px);margin-bottom:12px;font-weight:760;line-height:1.4}
+.mel-video-title span{font:11px/1 var(--pixel);background:var(--sun);border:2px solid var(--ink);padding:7px 6px 6px;border-radius:6px}
+.mel-video-title time{font:10px/1 var(--pixel);margin-left:auto;color:#345177}
+.mel-screen{display:grid;border:2px solid var(--ink);border-radius:13px;background:var(--ink);box-shadow:4px 4px 0 #10223f22;overflow:hidden;position:relative;isolation:isolate}
+.mel-screen video{width:100%;height:auto;display:block}
+.mel-screen video:fullscreen{height:100%;object-fit:contain}
+.mel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;padding:0;border:0;background:none}
+.mel-play svg{box-sizing:content-box;width:24px;height:24px;background:var(--accent);border:2px solid var(--ink);box-shadow:3px 4px var(--ink);border-radius:50%;padding:clamp(12px,1.2vw,18px);transition:transform .2s}
+.mel-play:hover svg{transform:scale(1.07)}
+.mel-play:focus-visible,.mel-screen video:focus-visible{outline-offset:-5px}
+.mel-case .mel-player figcaption{margin-top:12px;font-size:13px;line-height:1.65}
+.mel-chapters{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:6px;align-items:center}
+.mel-chapters button{background:none;border:0;display:inline-flex;align-items:baseline;gap:5px;font-size:13px;font-weight:650;padding:6px 0;min-height:32px;line-height:1.45}
+.mel-chapters time{color:#2c598c;font-variant-numeric:tabular-nums;font-weight:550}
+.mel-chapters button:hover,.mel-chapters button[aria-current=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--accent)}
+.mel-credits{border-left:3px solid var(--accent);padding-left:15px;font-size:14px;line-height:1.62}
+.mel-credits .research-status{font-weight:900;display:block;font-size:clamp(15px,1.15vw,18px)}
+.mel-credits p{color:#345177;margin:3px 0 8px}
+.mel-notes,.mel-results,.mel-block+.mel-block,.mel-notes+.mel-block{border-top:var(--rule);padding-top:clamp(20px,2.1vw,32px);margin-top:clamp(24px,2.55vw,38px)}
+.mel-notes,.mel-results{display:grid;gap:var(--gutter);grid-template-columns:repeat(3,minmax(0,1fr))}
+.mel-notes{font-size:clamp(15px,1.08vw,16px)}
+.mel-notes p,.mel-results p{color:#203955}
+.mel-results{grid-template-columns:1.28fr 1fr}
+.mel-block:not(:first-child) .mel-player{align-self:start}
+.mel-block .mel-text{align-self:start}
+@media(max-width:960px){
+ .mel-block{grid-template-columns:1fr;grid-template-rows:auto}
+ .mel-player{grid-column:1;grid-row:2}
+ .mel-notes{grid-template-columns:1fr;gap:18px}
+ .mel-notes h3,.mel-results h3{margin-bottom:6px}
+ .mel-case .case-tagline{margin-bottom:10px}
+}
+@media(max-width:620px){
+ .mel-results{grid-template-columns:1fr}
+ .mel-chapters{gap:2px 13px}
+ .mel-chapters button{min-height:36px}
+ .mel-video-title time{font-size:9px}
+ .mel-player .mel-video-title{gap:8px}
+ .mel-player figcaption{font-size:13px}
 }
 .case-source{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .case-source:first-child{margin-top:0}
@@ -267,33 +313,39 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "HCI research"
     ],
     "summary": [
-      "治疗师备好跟唱材料后，常常还要根据患者的表现调整唱法。有时只想让句尾轻一点，有时要给某个词多留半拍。重新生成整句，很容易把已经调好的地方也改掉。",
-      "Therapists often adapt a singing exercise as they hear a patient sing it back. A softer ending or an extra half beat on one word may be enough. Generating a new phrase can undo the parts that already work."
+      "失语症康复训练的 AI 音乐备材工作台",
+      "An AI music workspace for therapists preparing singing exercises for people with aphasia"
     ],
     "story": [
       [
-        "我负责研究数据分析，也参与了部分系统开发。为了让团队在论文中讲清楚最终的设计取舍，我整理了开发中遇到的难点、试过的方案，以及每次调整解决了哪些问题。",
-        "我参与了康复实地调研，负责 Pro 版的交互设计和系统开发。我把 AI 生成旋律、改谱和试听放在同一个工作台里，让治疗师可以分开调旋律、力度和节奏，保留已经满意的部分。",
-        "普通话的字音有起伏，配上旋律后，有些字会听起来像另一个字。我把每个字和对应的音高画在一起，治疗师可以边听边看，用滑杆调节旋律在多大程度上顺着语音的起伏走。",
-        "同一句话要练好几遍时，我保留第一遍作示范，用另一个滑杆控制后续旋律的变化。滑杆归零就沿用原旋律，调高后，系统会在声调和音域限制内用概率动态规划挑选新的音符组合。",
-        "想在一句话中间加重某个词，再慢慢收住，逐字调音量很难把握整句的起伏。我把句首、峰值和句尾做成曲线上的三个控制点。左右拖动峰值就能改变重音出现的位置，上下拖动则能调整强弱。",
-        "我让系统复用已经合成的人声，在控制点之间平滑过渡。治疗师可以切换原版和修改版试听，音高和拍数都保持原样，也省去了重新合成人声的等待。",
-        "我把歌词排成一行可以拖动的字块，唱得越久，字块越宽。治疗师直接在歌词上选中要练的词，指定想唱多久。系统负责重新分配其余字的时间，保留原来的音高和整句总拍数。",
-        "比如「妈妈轻轻地唱」一共 6.5 拍。想把「妈妈」从 2 拍延长到 2.75 拍，多出来的时间从哪里借？我让系统在建议稿里标出哪些字变短了。治疗师可以来回听两个版本，满意再采用，也能直接拖动字块边缘微调。",
-        "我参与了 Pro 版的音频对照实验、数据整理和论文撰写。我们用双音覆盖率衡量旋律有多大比例集中在两个主要音高附近。在 24 组配对音频中，MelAid 的双音覆盖率平均比 Suno 高 10.8 个百分点。",
-        "我也参与了失语症叙事辅助研究，阅读并整理相关 CHI 论文，探索如何用 AI 生成的语料与图像辅助治疗师和患者沟通。"
+        "我负责研究数据分析，参与系统开发，整理了早期方案遇到的问题和改动依据，供团队撰写论文。",
+        "我在康复现场调研时发现，治疗师要保留练习原句，又得根据患者跟唱的情况随时调整唱法。有时患者只是一个词跟不上，整句重新生成，已经调好的旋律也可能跟着变。我负责 Pro 版的交互设计和系统开发，把旋律、力度和节奏分开，让治疗师能边听边改。",
+        "治疗师输入「妈妈轻轻地唱」，选好音域和速度，系统就会为这句话谱曲，合成人声和伴奏。普通话靠声调区分字义，唱出来的音高走向如果偏离读音，听的人就可能认错字。我把歌词和音高逐字对齐。点开纯人声，治疗师可以一边听，一边对照图上的音高找到读音不自然的字。拖动「读音与音乐平衡」滑杆，可以让音高更贴近说话时的起伏，也可以让旋律听起来更流畅。选好唱法后，治疗师可以分别下载人声、伴奏和混音，也能导出乐谱。",
+        "视频开头用「单次生成」，先唱「妈妈轻轻地唱」，接着唱「孩子慢慢长大」。切换到「同句重复」，输入一次「妈妈轻轻地唱」，选三遍，就会听到这六个字连续唱三遍。第一遍用作示范。后两遍可以照着唱，也可以换个旋律，歌词和节奏仍然相同。",
+        "我给后两遍单独设计了「生成自由度」滑杆。调到零，三遍唱同一条旋律。往右拖，换一种唱法的机会就越大。系统选音时会先检查后面的字能否顺着唱下去，再从符合声调和音域要求的旋律中抽选。",
+        "要让「妈妈轻轻地唱」里的「轻轻」突出一些，最后一个「唱」再慢慢收住，逐字调音量很难听出整句的起伏。我把力度画成一条曲线，句首、峰值和句尾各有一个控制点。把峰值拖到「轻轻」上方，再把句尾往下拉，就能听到重音移到中间，最后一个字轻下来。",
+        "这时旋律已经选好，治疗师只需要听强弱的差别。我让系统复用合成好的人声，在三个点之间平滑调整音量。改完可以对比原版和修改版，单听人声或连同伴奏一起听。音高和每个字的时长都保持原样。",
+        "如果患者需要多一点时间发出「妈妈」这两个字，把整首歌放慢，其他字也会跟着变慢。我把歌词排成一行字块，每个字占多宽，就唱多久。治疗师可以先听基础节奏和长短变化更多的版本，再拖选「妈妈」，设为训练重点。",
+        "演示里，「妈妈轻轻地唱」总共 6.5 拍。「妈妈」原来占 2 拍，治疗师希望延长到 2.75 拍。系统保留音高和速度，把两个「轻」分别缩短半拍和四分之一拍，刚好腾出 0.75 拍。整句仍是 6.5 拍。",
+        "我把建议稿放在当前稿下方，标出每个字改了多少。治疗师可以对比试听，确认后再采用。若第二个「妈」听起来太长，还能把它从 1.75 拍缩到 1.5 拍，给第一个「妈」加回四分之一拍。",
+        "我参与了 Pro 版的音频对照实验、数据整理和论文撰写。我们想知道，生成的示范音频中，有多少演唱时间集中在两个主要音高附近。在 24 组配对音频中，MelAid 的双音覆盖率平均比 Suno 高 10.8 个百分点。",
+        "我还参与了失语症叙事辅助研究，整理相关 CHI 论文，探索怎样用 AI 生成的短句和图像，帮助患者向治疗师讲述自己的经历。",
+        "如果有个字的拍长已经合适，可以锁住时长。如果它必须在某一拍唱出来，就锁住起音位置。保存本句后，继续试改只会更新草稿。演示最后，我换掉了第二句，再切回第一句，刚才调好的「妈妈」还在。"
       ],
       [
-        "I analysed the research data and helped develop the original system. For the team’s paper, I documented the problems we ran into, the approaches we tried and why we chose the final design.",
-        "During fieldwork, I watched therapists prepare exercises and adapt them to individual patients. I designed and built a workspace where therapists generate a melody with AI, edit the score and listen back. I gave melody, dynamics and rhythm separate controls so a change to one could leave the others intact.",
-        "In Mandarin, changing the pitch contour can make a word sound like a different one. I aligned the pitch display with the lyrics so therapists can follow each syllable as they listen. A slider lets them decide how closely the tune should follow the rise and fall of speech.",
-        "For repeated practice, I kept the first rendition as a reference. A second slider controls variation on later takes. At zero, the tune stays the same. Higher settings let a probabilistic dynamic programming algorithm sample alternative notes within the vocal range and Mandarin tone constraints.",
-        "A therapist might want a soft start, an accent on one word and a gentle ending. Adjusting each syllable separately makes it hard to hear the phrase as a whole. I designed a curve with three handles for the start, peak and end. Dragging the peak sideways moves the accent. Dragging it up or down changes its strength.",
-        "I applied a smooth gain curve to the cached vocal track. Therapists can compare the two versions without waiting for a new vocal synthesis. The pitches and note lengths stay the same.",
-        "I made each syllable a draggable block whose width shows its duration. Therapists select a practice word in the lyrics and set its length. The system redistributes time across the phrase while keeping the pitches and total beat count intact.",
-        "In “妈妈轻轻地唱” (Mum sings softly), I give “妈妈” (Mum) 2.75 beats instead of 2. The phrase still lasts 6.5 beats. To show where the extra time comes from, I highlight the shortened syllables in a separate preview. Therapists can listen to both versions before accepting the change, or drag the edge of a block to adjust it by hand.",
-        "I worked on the Pro audio comparison study, organised the data and contributed to the manuscript. We measured how much of each melody stayed close to its two main pitches. Across 24 audio pairs, MelAid’s two-note coverage averaged 10.8 percentage points higher than Suno’s.",
-        "In a related study on storytelling support for people with aphasia, I reviewed CHI papers and explored how AI-generated text and images could help therapists and patients communicate."
+        "I analysed the research data and helped develop the original system. I documented what went wrong in early versions and why we changed the design for the team’s paper.",
+        "During fieldwork, I saw therapists change how they sang a phrase while keeping the words a patient was practising. Sometimes just one word needed more time. Generating a new take could change the entire tune. I designed and built the Pro workspace so therapists could edit melody, dynamics and rhythm independently.",
+        "A therapist types 妈妈轻轻地唱 (“Mum sings softly”), sets the vocal range and tempo, and gets a score, a synthesised vocal and a backing track. In Mandarin, a change in pitch can change which word a listener hears. I placed each character under its note so therapists can listen to the voice on its own and find the syllable that sounds off. A slider lets them favour the rise and fall of spoken Mandarin or a smoother musical line. Therapists can download the voice and backing track separately, save the mix or export the score.",
+        "The demo starts with two different lines sung in order, “Mum sings softly” and “The child grows up slowly”. In “Repeat one line”, the therapist enters 妈妈轻轻地唱 once and chooses three repetitions. The singer then sings those same six syllables three times in a row. The first take sets the tune. The next two can follow it exactly or use different notes with the same words and rhythm.",
+        "I added a separate variation slider for the later takes. At zero, all three use the same melody. Moving it to the right makes alternative melodies more likely. Before choosing a note, the system checks whether it can finish the line within the vocal range and still follow the tones of the remaining syllables.",
+        "Suppose the therapist wants the emphasis on 轻轻 (“softly”) and a quieter ending on 唱 (“sing”). Adjusting six volume levels separately makes it hard to shape the whole line. I drew one curve with handles for the start, peak and end. Dragging the peak over 轻轻 moves the emphasis there. Pulling the last handle down softens the ending.",
+        "I reused the synthesised vocal and applied a smooth change in volume between the handles. Therapists can compare the edit with the original, either on its own or with the backing track. The notes and their lengths stay the same.",
+        "When a patient needs more time to say 妈妈 (“Mum”), lowering the tempo would slow every word down. I made each syllable a block whose width shows how long it lasts. Therapists can listen to a basic rhythm and a more varied one, then drag across both characters in 妈妈 to mark the word for practice.",
+        "The line lasts 6.5 beats. In the demo I extend 妈妈 from 2 beats to 2.75. The system takes half a beat from the first 轻 and a quarter beat from the second. That frees up the extra 0.75 beats without changing the pitches, tempo or length of the line.",
+        "I put the suggestion below the current score and highlighted the changes. Therapists can listen to both before accepting. If the second 妈 still sounds too long, they can drag it from 1.75 to 1.5 beats and give the first 妈 that quarter beat back.",
+        "I worked on the Pro audio study, analysed the results and helped write the manuscript. We measured how much of the singing stayed close to the two main pitches. Across 24 paired recordings, MelAid’s two-note coverage averaged 10.8 percentage points higher than Suno’s.",
+        "I also reviewed CHI papers for a related study exploring how AI-generated phrases and images could help people with aphasia tell their therapists about their experiences.",
+        "Therapists can lock how long a syllable lasts or the beat it starts on. Once they save a line, further edits go into a draft. At the end of the demo, I replace the second line and return to the first. The timing I set for 妈妈 is still there."
       ]
     ],
     "images": [
@@ -315,37 +367,124 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
     ],
     "storyHeadings": {
       "0": [
-        "MelAid 基础版 · 团队论文获 ACM CHI 2027 录用",
-        "MelAid · Team paper accepted at ACM CHI 2027"
+        "基础版团队论文获 ACM CHI 2027 录用",
+        "Team paper accepted at ACM CHI 2027"
       ],
       "1": [
-        "MelAid Pro · 论文在投 UIST",
-        "MelAid Pro · Submitted to UIST"
+        "MelAid Pro 论文在投 UIST",
+        "MelAid Pro paper submitted to UIST"
       ],
       "2": [
-        "旋律 · 让同一句话有不同唱法",
-        "Melody · Variation across repetitions"
+        "把一句话谱成曲",
+        "From spoken words to a melody"
       ],
-      "4": [
-        "力度 · 把重音放在想强调的词上",
-        "Dynamics · Where the emphasis falls"
+      "3": [
+        "同一句话，连续唱三遍",
+        "Singing the same line three times"
       ],
-      "6": [
-        "节奏 · 给训练词多留一点时间",
-        "Rhythm · More time for a practice word"
+      "5": [
+        "用一条曲线调整整句强弱",
+        "Shaping the volume of a phrase"
       ],
-      "8": [
+      "7": [
+        "给一个词多留一点时间",
+        "Giving one word more time"
+      ],
+      "10": [
         "音频对照实验",
-        "Audio comparison"
+        "Comparing the recordings"
       ],
-      "9": [
-        "相关研究 · 失语症叙事辅助",
-        "Related research · Storytelling support"
+      "11": [
+        "失语症叙事辅助研究",
+        "Storytelling and aphasia"
       ]
     },
     "publicationHeadings": [
       0,
       1
+    ],
+    "demos": [
+      {
+        "file": "workspace",
+        "duration": "01:42",
+        "size": [
+          1440,
+          900
+        ],
+        "heading": [
+          "音乐生成与演唱调整",
+          "From lyrics to singing"
+        ],
+        "caption": [
+          "输入歌词，试听人声和伴奏，拖动力度曲线。最后让「妈妈轻轻地唱」连续唱三遍，听每遍的旋律变化。",
+          "Enter lyrics, listen to the vocals and backing track, then edit the dynamics. The same line is sung three times at the end with variations in melody."
+        ],
+        "chapters": [
+          [
+            0,
+            "输入歌词",
+            "Lyrics"
+          ],
+          [
+            16,
+            "试听成曲",
+            "Listen"
+          ],
+          [
+            36,
+            "调节力度",
+            "Dynamics"
+          ],
+          [
+            60,
+            "同句唱三遍",
+            "Repeat one line"
+          ]
+        ]
+      },
+      {
+        "file": "rhythm",
+        "duration": "01:09",
+        "size": [
+          1950,
+          1290
+        ],
+        "heading": [
+          "句内节奏与训练重点",
+          "Rhythm and practice words"
+        ],
+        "caption": [
+          "选中「妈妈」并延长它的拍数，对比原稿和建议稿。再拖动字块微调两个字各唱多久，保存本句。",
+          "Extend 妈妈 (“Mum”), compare both rhythms, then fine-tune the length of each syllable and save the line."
+        ],
+        "chapters": [
+          [
+            0,
+            "试听节奏",
+            "Compare rhythms"
+          ],
+          [
+            18,
+            "选训练词",
+            "Select a word"
+          ],
+          [
+            26,
+            "听建议稿",
+            "Preview"
+          ],
+          [
+            34,
+            "逐字微调",
+            "Fine-tune"
+          ],
+          [
+            48,
+            "保存本句",
+            "Save"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -1344,7 +1483,86 @@ imageView.addEventListener("click",event=>{if(event.target===imageView)closePopu
 imageView.addEventListener("close",()=>{delete imageView.dataset.closing;});
 
 const caseRoot=$("#case");
-function renderCase(project) {
+// Keep the video elements mounted when the visitor changes languages.
+function melAidCase(project,escape) {
+  const copy=(pair)=>escape(tr(pair));
+  const story=tr(project.story);
+  const para=i=>'<p>'+escape(story[i])+'</p>';
+  const heading=i=>copy(project.storyHeadings[i]);
+  const note=(i,tail='')=>'<section><h3>'+heading(i)+'</h3>'+para(i)+tail+'</section>';
+  const clock=seconds=>[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  const movie=(demo,i)=>{
+    const name=copy(demo.heading),id="mel-"+demo.file;
+    const src="assets/projects/melaid/"+escape(demo.file);
+    const jumps=demo.chapters.map(([time,cn,en])=>
+      '<button type="button" data-jump="'+time+'" aria-controls="'+id+'"><time>'+clock(time)+'</time>'+copy([cn,en])+'</button>').join('');
+    return `<figure class="mel-player">
+      <h2 class="mel-video-title" id="${id}-title"><span>0${i+1}</span>${name}<time>${demo.duration}</time></h2>
+      <div class="mel-screen">
+        <video id="${id}" playsinline controls preload="metadata" poster="${src}.webp" src="${src}.mp4" width="${demo.size[0]}" height="${demo.size[1]}" aria-labelledby="${id}-title" aria-describedby="${id}-desc"></video>
+        <button type="button" class="mel-play" aria-label="${copy(['播放','Play'])} ${name}" aria-controls="${id}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2v20l17-10z"/></svg>
+        </button>
+      </div>
+      <figcaption id="${id}-desc">${copy(demo.caption)}</figcaption>
+      <div class="mel-chapters" role="group" aria-label="${copy(['跳转到演示片段','Jump to a chapter'])}">${jumps}</div>
+      <a class="back" href="${src}.mp4" hidden>${copy(['打开原始视频','Open the MP4'])} ↗</a>
+    </figure>`;
+  };
+  return `<div class="mel-case">
+    <div class="mel-block">
+      <header><p class="case-type">${copy(project.type)}</p>
+        <h1 id="case-title" class="case-title">${copy(project.title)}</h1>
+        <p class="case-tagline">${copy(project.summary)}</p>
+        <div>${para(1)}</div>
+      </header>
+      ${movie(project.demos[0],0)}
+      <div class="mel-credits">${project.publicationHeadings.map(i=>'<strong class="research-status">'+heading(i)+'</strong>'+(i===0?para(0):'')).join('')}</div>
+    </div>
+    <div class="mel-notes">${note(2)}${note(3,para(4))}${note(5,para(6))}</div>
+    <section class="mel-block">
+      <h2>${heading(7)}</h2>
+      ${movie(project.demos[1],1)}
+      <div class="mel-text">${para(7)+para(8)+para(9)+para(12)}</div>
+    </section>
+    <div class="mel-results">${note(10)}${note(11)}</div>
+  </div>`;
+}
+function bindDemo(figure){
+  const video=figure.querySelector("video"),play=figure.querySelector(".mel-play");
+  const chapters=[...figure.querySelectorAll("button[data-jump]")];
+  const fail=()=>{play.hidden=true;figure.querySelector(".back").hidden=false;};
+  const start=offset=>{
+    if(offset!=null)video.currentTime=offset;
+    video.play().catch(error=>{if(error.name!=="AbortError")fail()});
+  };
+  play.addEventListener("click",()=>start());
+  chapters.forEach(button=>button.addEventListener("click",()=>start(Number(button.dataset.jump))));
+  video.addEventListener("play",()=>{
+    for(const other of caseRoot.querySelectorAll("video"))if(other!==video)other.pause();
+    play.hidden=true;
+  });
+  video.addEventListener("timeupdate",()=>{
+    const active=chapters.filter(c=>Number(c.dataset.jump)<=video.currentTime).pop();
+    for(const c of chapters)c.setAttribute("aria-current",String(c===active));
+  });
+  video.addEventListener("ended",()=>{play.hidden=false});
+  video.addEventListener("error",fail);
+}
+function updateDemoLanguage(html){
+  const fragment=document.createElement("template");
+  fragment.innerHTML=html;
+  // Only replace text and controls around each video, preserving time, volume and playback.
+  for(const selector of [".mel-block header",".mel-credits",".mel-notes",".mel-block>h2",".mel-text",".mel-results",".mel-video-title",".mel-player figcaption",".mel-chapters button",".mel-player .back",".case-media",".case-footer",".back:first-child"]){
+    const fresh=fragment.content.querySelectorAll(selector);
+    caseRoot.querySelectorAll(selector).forEach((el,i)=>{el.innerHTML=fresh[i].innerHTML});
+  }
+  for(const sel of [".mel-play",".mel-chapters"]){
+    const fresh=fragment.content.querySelectorAll(sel);
+    caseRoot.querySelectorAll(sel).forEach((el,i)=>el.setAttribute("aria-label",fresh[i].getAttribute("aria-label")));
+  }
+}
+function renderCase(project,languageChange=false) {
   const other=projects[wrap(projects.indexOf(project)+1)];
   const escape=copy=>copy.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const title=escape(tr(project.title)).replace(/(WALL-E|GPT-2)/g,'<span class="keep">$1</span>');
@@ -1355,23 +1573,24 @@ function renderCase(project) {
       '<img src="'+escape(src)+'" alt="'+escape(caption)+'" decoding="async"'+(isCover?'':' loading="lazy"')+'></button><figcaption>'+escape(caption)+'</figcaption></figure>';
   };
   const [cover,...supporting]=project.images;
+  if(project.demos)supporting.unshift(cover);
   const gallery=supporting.length?'<section class="case-media" aria-labelledby="case-media-title"><h2 id="case-media-title">'+label("media")+
     '</h2><div class="case-list" data-count="'+supporting.length+'" style="--columns:'+Math.min(supporting.length,3)+'">'+supporting.map(figure=>image(figure)).join("")+'</div></section>':"";
-  const story=tr(project.story).map((text,index)=>{
-    const heading=project.storyHeadings?.[index];
-    const paragraph="<p>"+escape(text)+"</p>";
-    if(!heading)return paragraph;
-    const name=escape(tr(heading));
-    const label=project.publicationHeadings?.includes(index)?'<strong class="research-status">'+name+'</strong>':name;
-    return "<h2>"+label+"</h2>"+paragraph;
-  }).join("");
+  const story=tr(project.story).map(text=>"<p>"+escape(text)+"</p>").join("");
   const link=project.link?'<div class="case-source"><a class="case-link" href="'+escape(project.link)+'" target="_blank" rel="noopener noreferrer">'+
     escape(project.linkLabel?tr(project.linkLabel):label("source"))+' ↗</a></div>':"";
-  caseRoot.innerHTML='<a class="back" href="#/portfolio">← '+label("back")+'</a><div class="case-intro"><div class="case-heading"><p class="case-type">'+escape(tr(project.type))+
+  const intro=project.demos?melAidCase(project,escape):'<div class="case-intro"><div class="case-heading"><p class="case-type">'+escape(tr(project.type))+
     '</p><h1 id="case-title" class="case-title">'+title+'</h1><p class="case-tagline">'+escape(tr(project.summary))+
-    '</p></div>'+image(cover,true)+'<div class="case-details">'+(story?'<div class="case-story">'+story+'</div>':'')+link+'</div></div>'+gallery+
+    '</p></div>'+image(cover,true)+'<div class="case-details">'+(story?'<div class="case-story">'+story+'</div>':'')+link+'</div></div>';
+  const html='<a class="back" href="#/portfolio">← '+label("back")+'</a>'+intro+gallery+
     '<footer class="case-footer"><a class="back" href="#/portfolio">← '+label("back")+
     '</a><a class="case-link" href="#/project/'+other.id+'">'+label("next")+' ↗</a></footer>';
+  if(languageChange&&project.demos&&caseRoot.querySelector(".mel-case")){
+    updateDemoLanguage(html);
+    return;
+  }
+  caseRoot.innerHTML=html;
+  caseRoot.querySelectorAll(".mel-player").forEach(bindDemo);
 }
 caseRoot.addEventListener("click",event=>{
   const figure=event.target.closest("[data-image]");
@@ -1467,7 +1686,7 @@ function applyLanguage() {
   if(room==="portfolio")renderTitle();
   if(room==="about")renderAbout(false);
   if(room==="contact")renderContact();
-  if(room==="project"&&activeCase)renderCase(activeCase);
+  if(room==="project"&&activeCase)renderCase(activeCase,true);
 }
 $("#language").addEventListener("click",()=>{
   language=1-language;
@@ -1508,6 +1727,7 @@ function resolveRoom() {
   return [["portfolio","about","contact"].includes(kind)?kind:"home",null];
 }
 function route() {
+  for(const media of caseRoot.querySelectorAll("video"))media.pause();
   const previous=room;
   const next=resolveRoom();
   room=next[0];
