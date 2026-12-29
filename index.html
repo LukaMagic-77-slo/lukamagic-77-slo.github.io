@@ -121,6 +121,8 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
 .case-cover{grid-area:cover;min-width:0;align-self:center}
 .case-cover img{aspect-ratio:16/9;object-fit:contain}
 .case-story{font-size:clamp(15px,1.15vw,18px);line-height:1.85}.case-story p+p{margin-top:1em}
+.case-story h2{font-size:1.06em;line-height:1.45;font-weight:750;margin:0 0 .38em;text-wrap:balance}
+.case-story p+h2{margin-top:1.15em}
 .case-source{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .case-source:first-child{margin-top:0}
 .case-media{margin-top:clamp(24px,3vw,40px);padding-top:16px;border-top:1px solid #a3bbd9}
@@ -261,20 +263,22 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "HCI research"
     ],
     "summary": [
-      "为治疗师开发的普通话康复备材工具，用来生成、改谱和试听跟唱与接话练习。UIST 在投。",
-      "A tool for therapists to generate, edit and listen to Mandarin sing-along and response exercises. Under review at UIST."
+      "治疗师为失语症患者准备跟唱练习时，需要保留原句，也要能随时调整唱法。MelAid 把生成、改谱和试听放在同一个工作台里。",
+      "Therapists preparing singing exercises for people with aphasia need to keep the words intact while adapting how they are sung. MelAid lets them generate, edit and listen to a melody in one workspace."
     ],
     "story": [
       [
-        "我参与康复实地调研，梳理治疗师的备材流程。跟唱和接话练习需要保留原句，节奏和音域也要符合训练目标。",
-        "我负责 MelAid 的系统开发，把生成、改谱和试听放在同一套工具里，加入音高可视化。系统在安排音高时，也考虑普通话声调和英语、西班牙语的重音。",
-        "我参与系统对比实验、数据整理和论文撰写。以通用生成工具 Suno 为对照，比较 24 组配对音频，MelAid 的双音覆盖率平均高 10.8 个百分点。",
+        "我负责研究数据分析，也参与了部分系统开发。我把开发中遇到的难点、试过但没采用的办法，以及最终方案的选择依据整理成材料，供团队撰写论文。",
+        "在康复现场调研时，我们发现，有时整句旋律都合适，只有几个字唱得太快。重新生成整句，已经调好的部分也可能跟着变。",
+        "我负责 Pro 版的交互设计和系统开发。治疗师可以用滑杆控制 AI 生成旋律的自由度，试听后对照歌词和音高，直接在谱上改动几个字的时值。想让句尾唱轻一点，只需拖动力度曲线，音高和节奏都保持不变。安排旋律时，系统也会考虑普通话的声调和英语、西班牙语的重音。",
+        "我参与了对照实验、数据整理和论文撰写。我们用双音覆盖率衡量旋律有多大比例集中在两个主要音高附近。在 24 组配对音频中，MelAid 的双音覆盖率平均比 Suno 高 10.8 个百分点。",
         "我也参与了失语症叙事辅助研究，阅读并整理相关 CHI 论文，探索如何用 AI 生成的语料与图像辅助治疗师和患者沟通。"
       ],
       [
-        "I joined field research to understand how therapists prepare exercises. Sing-along and response exercises need to keep the original phrases and match the tempo and vocal range to the therapy goals.",
-        "I developed MelAid, bringing generation, score editing and playback into one workspace and adding a pitch visualisation. The system also accounts for Mandarin tones and for stress in English and Spanish when setting pitch.",
-        "I worked on the comparative experiment, organised the data and contributed to the paper. Across 24 paired audio samples, MelAid averaged 10.8 percentage points higher in two-note coverage than Suno.",
+        "I analysed the research data and helped develop the original system. For the team’s paper, I documented the problems we ran into, the approaches we tried and why we chose the final design.",
+        "During fieldwork, we found that a melody could work well except for a few syllables sung too quickly. Generating the whole phrase again could undo the parts the therapist had already adjusted.",
+        "I designed the interactions and developed the Pro workspace. Therapists can set how freely the AI varies a melody, listen back and adjust individual note lengths on a score aligned with the lyrics. To soften the end of a phrase, they can drag the dynamics curve without changing pitch or rhythm. The system also accounts for Mandarin tones and word stress in English and Spanish.",
+        "I worked on the comparison study, organised the data and contributed to the Pro manuscript. We measured how much of each melody stayed close to its two main pitches. Across 24 audio pairs, MelAid’s two-note coverage averaged 10.8 percentage points higher than Suno’s.",
         "In a related study on storytelling support for people with aphasia, I reviewed CHI papers and explored how AI-generated text and images could help therapists and patients communicate."
       ]
     ],
@@ -295,11 +299,20 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
         "Actual workspace"
       ]
     ],
-    "link": "https://github.com/feifeimuzi777/MelAid_Pro",
-    "linkLabel": [
-      "GitHub 源码",
-      "GitHub source"
-    ]
+    "storyHeadings": {
+      "0": [
+        "MelAid 基础版 · 团队论文获 ACM CHI 2027 录用",
+        "MelAid · Team paper accepted at ACM CHI 2027"
+      ],
+      "1": [
+        "MelAid Pro · 论文在投 UIST",
+        "MelAid Pro · Submitted to UIST"
+      ],
+      "4": [
+        "相关研究 · 失语症叙事辅助",
+        "Related research · Storytelling support"
+      ]
+    }
   },
   {
     "id": "a-glance",
@@ -1310,7 +1323,10 @@ function renderCase(project) {
   const [cover,...supporting]=project.images;
   const gallery=supporting.length?'<section class="case-media" aria-labelledby="case-media-title"><h2 id="case-media-title">'+label("media")+
     '</h2><div class="case-list" data-count="'+supporting.length+'" style="--columns:'+Math.min(supporting.length,3)+'">'+supporting.map(figure=>image(figure)).join("")+'</div></section>':"";
-  const story=tr(project.story).map(text=>"<p>"+escape(text)+"</p>").join("");
+  const story=tr(project.story).map((text,index)=>{
+    const heading=project.storyHeadings?.[index];
+    return (heading?"<h2>"+escape(tr(heading))+"</h2>":"")+"<p>"+escape(text)+"</p>";
+  }).join("");
   const link=project.link?'<div class="case-source"><a class="case-link" href="'+escape(project.link)+'" target="_blank" rel="noopener noreferrer">'+
     escape(project.linkLabel?tr(project.linkLabel):label("source"))+' ↗</a></div>':"";
   caseRoot.innerHTML='<a class="back" href="#/portfolio">← '+label("back")+'</a><div class="case-intro"><div class="case-heading"><p class="case-type">'+escape(tr(project.type))+
