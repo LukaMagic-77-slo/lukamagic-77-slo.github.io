@@ -123,6 +123,10 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
 .case-story{font-size:clamp(15px,1.15vw,18px);line-height:1.85}.case-story p+p{margin-top:1em}
 .case-story h2{font-size:1.06em;line-height:1.45;font-weight:750;margin:0 0 .38em;text-wrap:balance}
 .case-story p+h2{margin-top:1.15em}
+.case-story .research-status{font-weight:900}
+@media(min-width:721px) and (min-height:550px){
+ .case-intro:has(.research-status) .case-cover{align-self:start;position:sticky;top:clamp(90px,20vh,220px)}
+}
 .case-source{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .case-source:first-child{margin-top:0}
 .case-media{margin-top:clamp(24px,3vw,40px);padding-top:16px;border-top:1px solid #a3bbd9}
@@ -263,23 +267,31 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "HCI research"
     ],
     "summary": [
-      "治疗师想让患者把一个词唱得慢一点，怎样才能保留整句已经调好的旋律？",
-      "How can a therapist give someone more time to sing one word without losing the melody they’ve already worked out?"
+      "治疗师备好跟唱材料后，常常还要根据患者的表现调整唱法。有时只想让句尾轻一点，有时要给某个词多留半拍。重新生成整句，很容易把已经调好的地方也改掉。",
+      "Therapists often adapt a singing exercise as they hear a patient sing it back. A softer ending or an extra half beat on one word may be enough. Generating a new phrase can undo the parts that already work."
     ],
     "story": [
       [
-        "我负责分析研究数据，也参与了部分系统开发。我记录了开发中遇到的难点，回顾每次改动解决了什么问题、还存在哪些局限，供团队在论文中说明最终方案的选择依据。",
-        "我参与康复实地调研时发现，治疗师备好跟唱材料后，还要根据患者的表现调整唱法。有时只需给一个词多留一点时间，整句重新生成却可能连满意的部分也一起改掉。",
-        "我负责 Pro 版的交互设计和系统开发，把 AI 生成旋律、改谱和试听放在同一个工作台里。治疗师最清楚患者需要练哪个词，分配整句的拍数则可以交给系统。我把选择训练重点的入口放在歌词上，用字块的宽度表示演唱时长。治疗师可以直接选词、拖动字块，边改边听。",
-        "以「妈妈轻轻地唱」为例，把「妈妈」设为训练重点，指定这两个字合计唱 2.75 拍。系统会从其他字匀出 0.75 拍，整句仍是 6.5 拍，音高也不变。我把建议稿和当前稿分开显示，标出哪些字变了。治疗师可以先对比试听，确认后再替换，也可以保留原稿。",
+        "我负责研究数据分析，也参与了部分系统开发。为了让团队在论文中讲清楚最终的设计取舍，我整理了开发中遇到的难点、试过的方案，以及每次调整解决了哪些问题。",
+        "我参与了康复实地调研，负责 Pro 版的交互设计和系统开发。我把 AI 生成旋律、改谱和试听放在同一个工作台里，让治疗师可以分开调旋律、力度和节奏，保留已经满意的部分。",
+        "普通话的字音有起伏，配上旋律后，有些字会听起来像另一个字。我把每个字和对应的音高画在一起，治疗师可以边听边看，用滑杆调节旋律在多大程度上顺着语音的起伏走。",
+        "同一句话要练好几遍时，我保留第一遍作示范，用另一个滑杆控制后续旋律的变化。滑杆归零就沿用原旋律，调高后，系统会在声调和音域限制内用概率动态规划挑选新的音符组合。",
+        "想在一句话中间加重某个词，再慢慢收住，逐字调音量很难把握整句的起伏。我把句首、峰值和句尾做成曲线上的三个控制点。左右拖动峰值就能改变重音出现的位置，上下拖动则能调整强弱。",
+        "我让系统复用已经合成的人声，在控制点之间平滑过渡。治疗师可以切换原版和修改版试听，音高和拍数都保持原样，也省去了重新合成人声的等待。",
+        "我把歌词排成一行可以拖动的字块，唱得越久，字块越宽。治疗师直接在歌词上选中要练的词，指定想唱多久。系统负责重新分配其余字的时间，保留原来的音高和整句总拍数。",
+        "比如「妈妈轻轻地唱」一共 6.5 拍。想把「妈妈」从 2 拍延长到 2.75 拍，多出来的时间从哪里借？我让系统在建议稿里标出哪些字变短了。治疗师可以来回听两个版本，满意再采用，也能直接拖动字块边缘微调。",
         "我参与了 Pro 版的音频对照实验、数据整理和论文撰写。我们用双音覆盖率衡量旋律有多大比例集中在两个主要音高附近。在 24 组配对音频中，MelAid 的双音覆盖率平均比 Suno 高 10.8 个百分点。",
         "我也参与了失语症叙事辅助研究，阅读并整理相关 CHI 论文，探索如何用 AI 生成的语料与图像辅助治疗师和患者沟通。"
       ],
       [
         "I analysed the research data and helped develop the original system. For the team’s paper, I documented the problems we ran into, the approaches we tried and why we chose the final design.",
-        "During fieldwork, I saw how therapists adapt singing exercises to each person’s needs. Sometimes a patient needs more time on just one word. Regenerating the whole phrase could undo the parts that already worked.",
-        "I designed and built the Pro workspace, bringing AI melody generation, score editing and playback together. The therapist knows which word needs practice. The system can work out how to fit it into the phrase. I made the lyrics editable, with the width of each syllable showing how long it lasts. Therapists can select a word, drag the edges of its syllables and listen as they edit.",
-        "In the demo, I select “妈妈” (Mum) in “妈妈轻轻地唱” (Mum sings softly) and set a target duration. The suggested rhythm gives that word 2.75 beats instead of 2, keeping the same pitches and 6.5 beats overall. I kept the suggestion separate from the current score and highlighted the changes so therapists can listen to both before deciding which to keep.",
+        "During fieldwork, I watched therapists prepare exercises and adapt them to individual patients. I designed and built a workspace where therapists generate a melody with AI, edit the score and listen back. I gave melody, dynamics and rhythm separate controls so a change to one could leave the others intact.",
+        "In Mandarin, changing the pitch contour can make a word sound like a different one. I aligned the pitch display with the lyrics so therapists can follow each syllable as they listen. A slider lets them decide how closely the tune should follow the rise and fall of speech.",
+        "For repeated practice, I kept the first rendition as a reference. A second slider controls variation on later takes. At zero, the tune stays the same. Higher settings let a probabilistic dynamic programming algorithm sample alternative notes within the vocal range and Mandarin tone constraints.",
+        "A therapist might want a soft start, an accent on one word and a gentle ending. Adjusting each syllable separately makes it hard to hear the phrase as a whole. I designed a curve with three handles for the start, peak and end. Dragging the peak sideways moves the accent. Dragging it up or down changes its strength.",
+        "I applied a smooth gain curve to the cached vocal track. Therapists can compare the two versions without waiting for a new vocal synthesis. The pitches and note lengths stay the same.",
+        "I made each syllable a draggable block whose width shows its duration. Therapists select a practice word in the lyrics and set its length. The system redistributes time across the phrase while keeping the pitches and total beat count intact.",
+        "In “妈妈轻轻地唱” (Mum sings softly), I give “妈妈” (Mum) 2.75 beats instead of 2. The phrase still lasts 6.5 beats. To show where the extra time comes from, I highlight the shortened syllables in a separate preview. Therapists can listen to both versions before accepting the change, or drag the edge of a block to adjust it by hand.",
         "I worked on the Pro audio comparison study, organised the data and contributed to the manuscript. We measured how much of each melody stayed close to its two main pitches. Across 24 audio pairs, MelAid’s two-note coverage averaged 10.8 percentage points higher than Suno’s.",
         "In a related study on storytelling support for people with aphasia, I reviewed CHI papers and explored how AI-generated text and images could help therapists and patients communicate."
       ]
@@ -307,18 +319,34 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
         "MelAid · Team paper accepted at ACM CHI 2027"
       ],
       "1": [
-        "MelAid Pro · 论文已投 UIST",
+        "MelAid Pro · 论文在投 UIST",
         "MelAid Pro · Submitted to UIST"
       ],
-      "4": [
-        "研究验证 · 旋律的双音覆盖率",
-        "Evaluation · Two-note coverage"
+      "2": [
+        "旋律 · 让同一句话有不同唱法",
+        "Melody · Variation across repetitions"
       ],
-      "5": [
+      "4": [
+        "力度 · 把重音放在想强调的词上",
+        "Dynamics · Where the emphasis falls"
+      ],
+      "6": [
+        "节奏 · 给训练词多留一点时间",
+        "Rhythm · More time for a practice word"
+      ],
+      "8": [
+        "音频对照实验",
+        "Audio comparison"
+      ],
+      "9": [
         "相关研究 · 失语症叙事辅助",
         "Related research · Storytelling support"
       ]
-    }
+    },
+    "publicationHeadings": [
+      0,
+      1
+    ]
   },
   {
     "id": "a-glance",
@@ -1331,7 +1359,11 @@ function renderCase(project) {
     '</h2><div class="case-list" data-count="'+supporting.length+'" style="--columns:'+Math.min(supporting.length,3)+'">'+supporting.map(figure=>image(figure)).join("")+'</div></section>':"";
   const story=tr(project.story).map((text,index)=>{
     const heading=project.storyHeadings?.[index];
-    return (heading?"<h2>"+escape(tr(heading))+"</h2>":"")+"<p>"+escape(text)+"</p>";
+    const paragraph="<p>"+escape(text)+"</p>";
+    if(!heading)return paragraph;
+    const name=escape(tr(heading));
+    const label=project.publicationHeadings?.includes(index)?'<strong class="research-status">'+name+'</strong>':name;
+    return "<h2>"+label+"</h2>"+paragraph;
   }).join("");
   const link=project.link?'<div class="case-source"><a class="case-link" href="'+escape(project.link)+'" target="_blank" rel="noopener noreferrer">'+
     escape(project.linkLabel?tr(project.linkLabel):label("source"))+' ↗</a></div>':"";
