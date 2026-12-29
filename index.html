@@ -263,22 +263,24 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
       "HCI research"
     ],
     "summary": [
-      "治疗师为失语症患者准备跟唱练习时，需要保留原句，也要能随时调整唱法。MelAid 把生成、改谱和试听放在同一个工作台里。",
-      "Therapists preparing singing exercises for people with aphasia need to keep the words intact while adapting how they are sung. MelAid lets them generate, edit and listen to a melody in one workspace."
+      "治疗师想让患者把一个词唱得慢一点，怎样才能保留整句已经调好的旋律？",
+      "How can a therapist give someone more time to sing one word without losing the melody they’ve already worked out?"
     ],
     "story": [
       [
-        "我负责研究数据分析，也参与了部分系统开发。我把开发中遇到的难点、试过但没采用的办法，以及最终方案的选择依据整理成材料，供团队撰写论文。",
-        "在康复现场调研时，我们发现，有时整句旋律都合适，只有几个字唱得太快。重新生成整句，已经调好的部分也可能跟着变。",
-        "我负责 Pro 版的交互设计和系统开发。治疗师可以用滑杆控制 AI 生成旋律的自由度，试听后对照歌词和音高，直接在谱上改动几个字的时值。想让句尾唱轻一点，只需拖动力度曲线，音高和节奏都保持不变。安排旋律时，系统也会考虑普通话的声调和英语、西班牙语的重音。",
-        "我参与了对照实验、数据整理和论文撰写。我们用双音覆盖率衡量旋律有多大比例集中在两个主要音高附近。在 24 组配对音频中，MelAid 的双音覆盖率平均比 Suno 高 10.8 个百分点。",
+        "我负责分析研究数据，也参与了部分系统开发。我记录了开发中遇到的难点，回顾每次改动解决了什么问题、还存在哪些局限，供团队在论文中说明最终方案的选择依据。",
+        "我参与康复实地调研时发现，治疗师备好跟唱材料后，还要根据患者的表现调整唱法。有时只需给一个词多留一点时间，整句重新生成却可能连满意的部分也一起改掉。",
+        "我负责 Pro 版的交互设计和系统开发，把 AI 生成旋律、改谱和试听放在同一个工作台里。治疗师最清楚患者需要练哪个词，分配整句的拍数则可以交给系统。我把选择训练重点的入口放在歌词上，用字块的宽度表示演唱时长。治疗师可以直接选词、拖动字块，边改边听。",
+        "以「妈妈轻轻地唱」为例，把「妈妈」设为训练重点，指定这两个字合计唱 2.75 拍。系统会从其他字匀出 0.75 拍，整句仍是 6.5 拍，音高也不变。我把建议稿和当前稿分开显示，标出哪些字变了。治疗师可以先对比试听，确认后再替换，也可以保留原稿。",
+        "我参与了 Pro 版的音频对照实验、数据整理和论文撰写。我们用双音覆盖率衡量旋律有多大比例集中在两个主要音高附近。在 24 组配对音频中，MelAid 的双音覆盖率平均比 Suno 高 10.8 个百分点。",
         "我也参与了失语症叙事辅助研究，阅读并整理相关 CHI 论文，探索如何用 AI 生成的语料与图像辅助治疗师和患者沟通。"
       ],
       [
         "I analysed the research data and helped develop the original system. For the team’s paper, I documented the problems we ran into, the approaches we tried and why we chose the final design.",
-        "During fieldwork, we found that a melody could work well except for a few syllables sung too quickly. Generating the whole phrase again could undo the parts the therapist had already adjusted.",
-        "I designed the interactions and developed the Pro workspace. Therapists can set how freely the AI varies a melody, listen back and adjust individual note lengths on a score aligned with the lyrics. To soften the end of a phrase, they can drag the dynamics curve without changing pitch or rhythm. The system also accounts for Mandarin tones and word stress in English and Spanish.",
-        "I worked on the comparison study, organised the data and contributed to the Pro manuscript. We measured how much of each melody stayed close to its two main pitches. Across 24 audio pairs, MelAid’s two-note coverage averaged 10.8 percentage points higher than Suno’s.",
+        "During fieldwork, I saw how therapists adapt singing exercises to each person’s needs. Sometimes a patient needs more time on just one word. Regenerating the whole phrase could undo the parts that already worked.",
+        "I designed and built the Pro workspace, bringing AI melody generation, score editing and playback together. The therapist knows which word needs practice. The system can work out how to fit it into the phrase. I made the lyrics editable, with the width of each syllable showing how long it lasts. Therapists can select a word, drag the edges of its syllables and listen as they edit.",
+        "In the demo, I select “妈妈” (Mum) in “妈妈轻轻地唱” (Mum sings softly) and set a target duration. The suggested rhythm gives that word 2.75 beats instead of 2, keeping the same pitches and 6.5 beats overall. I kept the suggestion separate from the current score and highlighted the changes so therapists can listen to both before deciding which to keep.",
+        "I worked on the Pro audio comparison study, organised the data and contributed to the manuscript. We measured how much of each melody stayed close to its two main pitches. Across 24 audio pairs, MelAid’s two-note coverage averaged 10.8 percentage points higher than Suno’s.",
         "In a related study on storytelling support for people with aphasia, I reviewed CHI papers and explored how AI-generated text and images could help therapists and patients communicate."
       ]
     ],
@@ -305,10 +307,14 @@ dialog::backdrop{background:#050c1acc;backdrop-filter:blur(4px);animation:fade .
         "MelAid · Team paper accepted at ACM CHI 2027"
       ],
       "1": [
-        "MelAid Pro · 论文在投 UIST",
+        "MelAid Pro · 论文已投 UIST",
         "MelAid Pro · Submitted to UIST"
       ],
       "4": [
+        "研究验证 · 旋律的双音覆盖率",
+        "Evaluation · Two-note coverage"
+      ],
+      "5": [
         "相关研究 · 失语症叙事辅助",
         "Related research · Storytelling support"
       ]
